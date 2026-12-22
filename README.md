@@ -16,7 +16,7 @@ Had l-dossier fih kolchi (ola l-lien dyalo). L-projet kamel: `7ABA_ARENA_SOURCE\
 
 > Python ma kayhtajch **hta package** (pip): serveur kaykhdem b la bibliothèque standard ghir (asyncio, sqlite3, smtplib, hmac...). `requirements.txt` khawi 3la hadchi.
 
-## 2. Installation sur Windows (PC dyal l-madrassa)
+## 2. Installation sur Windows 
 
 **Tari9a sahla (automatique):** dbl-click `REQUIREMENTS\install.bat` (PowerShell: kay-telecharger w64devkit f `REQUIREMENTS\tools\`, w raylib ila nqs). Zid Python + VS Code: `install.bat -All`. Mn b3d `build.bat` kay-lqa gcc wa7do.
 
