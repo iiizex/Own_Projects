@@ -1,0 +1,10 @@
+Sound effects
+  coin = Kenney platformer coin | pad = platformer jump | crash = racing impact
+  click = city-builder toggle   | buy = city-builder placement-d        (Kenney, kenney.nl - MIT / CC0)
+  engine.wav, boost_loop.wav, boost.wav = generes par code (synthese procedurale, ma-chi enregistrement, ma-chi AI):
+      engine     = moteur 4 cylindres sportif (loop 2s, pitch kaytbdl b s-sor3a)
+      boost_loop = moteur f hawt l-rev + sifflement turbo/nitro (loop; l-pitch kayrf3 mli kat-bqa tboosti)
+      boost      = "piiiiw" : rev + sifflement kay-tl3 (kay-t9ra mra mli tbda t-boosti)
+  Bghiti son d moto 7a9i9i (CBR...)? 7ett engine.wav / boost_loop.wav / boost.wav (wla .ogg/.mp3) b nafs smiya f had dossier,
+  w kay-ghlbo 3la dyal l-code. engine + boost_loop khassom ykounou loopables (2-8 tawani, bla skout f l-bdaya/nihaya).
+go / win / lose: ma-kaynch file => kay-t-synthetisaw b l-kod. 7ett go.wav / win.wav / lose.wav bach tbddlhom.

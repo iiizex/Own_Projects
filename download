@@ -1,0 +1,13 @@
+build/
+*.exe
+*.o
+arena_test
+meta_test
+online_test
+*.sav
+*.db
+server/config.json
+scores.txt
+7ABA_ARENA/
+REQUIREMENTS/tools/
+__pycache__/

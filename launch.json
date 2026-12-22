@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Run arena", "type": "cppdbg", "request": "launch",
+      "program": "${workspaceFolder}/build/arena.exe", "cwd": "${workspaceFolder}/build",
+      "MIMode": "gdb", "miDebuggerPath": "gdb.exe", "preLaunchTask": "Build arena" }
+  ]
+}

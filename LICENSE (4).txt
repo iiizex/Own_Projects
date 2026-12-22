@@ -1,0 +1,15 @@
+7ABA ARENA - Copyright (c) 2026 Naoufal El Koraychy. All rights reserved.
+
+The source code, game design, maps, graphics, voice recordings, the music tracks in assets/music/
+(artist: asa4emon - https://www.youtube.com/@asa4emon) and all other
+original material in this repository (except the third-party components listed
+in THIRD_PARTY_NOTICES.md) are the exclusive property of Naoufal El Koraychy.
+
+No permission is granted to copy, modify, merge, publish, distribute,
+sublicense, sell or otherwise use this work, in whole or in part, without the
+prior written permission of the author.
+
+Viewing the repository and forking it on GitHub are allowed only as provided by
+GitHub's Terms of Service. This does not grant any license to the work.
+
+Third-party components remain under their own licenses (see THIRD_PARTY_NOTICES.md).

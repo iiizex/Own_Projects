@@ -1,0 +1,13 @@
+{
+  "host": "0.0.0.0",
+  "port": 7878,
+  "db": "arena.db",
+  "allowed_domains": ["gmail.com", "googlemail.com"],
+  "smtp": {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "user": "YOUR.GAME.ACCOUNT@gmail.com",
+    "password": "xxxx xxxx xxxx xxxx",
+    "from": "7ABA ARENA <YOUR.GAME.ACCOUNT@gmail.com>"
+  }
+}

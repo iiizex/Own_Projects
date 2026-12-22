@@ -1,0 +1,15 @@
+[Unit]
+Description=7ABA ARENA game server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=arena
+WorkingDirectory=/opt/7aba/server
+ExecStart=/usr/bin/python3 /opt/7aba/server/arena_server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
