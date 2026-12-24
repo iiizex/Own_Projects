@@ -1,0 +1,46 @@
+7ABA ARENA - setting up a new PC (PowerShell)
+=============================================
+Open PowerShell (Windows 10/11) and run the commands below in order.
+If winget is missing, install "App Installer" from the Microsoft Store.
+
+--- 1) Tools (once) --------------------------------------------------------
+winget install -e --id Git.Git
+winget install -e --id Kitware.CMake
+winget install -e --id Microsoft.VisualStudioCode
+winget install -e --id Python.Python.3.12        # only needed for the online server
+
+Close PowerShell and open a new one (so PATH is refreshed).
+
+--- 2) Get the project -------------------------------------------------------
+cd $HOME\Documents
+git clone https://github.com/iiizex/REPO_NAME.git 7ABA        # replace REPO_NAME
+cd 7ABA
+
+--- 3) gcc (w64devkit) and raylib ------------------------------------------
+powershell -ExecutionPolicy Bypass -File .\REQUIREMENTS\install.ps1
+$env:Path = "$PWD\REQUIREMENTS\tools\w64devkit\bin;$env:Path"
+gcc --version
+
+--- 4) Build -----------------------------------------------------------------
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target arena
+
+--- 5) Run -------------------------------------------------------------------
+.\build\arena.exe
+
+--- 6) Open in VS Code -------------------------------------------------------
+code --install-extension ms-vscode.cpptools
+code .
+(Ctrl+Shift+B builds, F5 runs)
+
+--- 7) Optional: tests -----------------------------------------------------------
+cmake --build build --target meta_test arena_test
+.\build\meta_test.exe ; .\build\arena_test.exe
+
+--- 8) Optional: online server -----------------------------------------------
+python .\server\arena_server.py --setup            # asks for the Gmail + App Password and writes server\config.json
+python .\server\arena_server.py
+
+Notes
+ * server\config.json (contains the Gmail app password) and profile.sav are not in the repository; recreate config.json with --setup.
+ * If the repository is private, git will ask you to sign in to GitHub.

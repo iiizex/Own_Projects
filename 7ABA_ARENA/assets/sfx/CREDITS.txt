@@ -1,0 +1,9 @@
+Sound effects
+  coin, pad, crash, click, buy: Kenney (kenney.nl), Starter Kits - MIT / CC0.
+  engine.wav, boost_loop.wav, boost.wav: generated with code (procedural synthesis).
+    engine      4-cylinder sport engine loop (pitch follows speed)
+    boost_loop  high-rev loop with a turbo/nitro whine (pitch rises while boosting)
+    boost       one-shot rising "whine" played when a boost starts
+Replace any of them by dropping a file with the same name (.wav/.ogg/.mp3) in this folder.
+engine and boost_loop must loop cleanly (2-8 s, no silence at the ends).
+go / win / lose are synthesized at runtime unless go.wav / win.wav / lose.wav exist.

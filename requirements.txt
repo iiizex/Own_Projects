@@ -1,2 +1,0 @@
-# 7ABA ARENA : serveur kaykhdem b la bibliotheque standard Python 3.9+ ghir.
-# Ma 3ndek walo tsnstalli b pip.
