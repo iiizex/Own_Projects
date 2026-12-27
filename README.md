@@ -6,6 +6,7 @@ My personal projects, games and experiments. I keep adding new ones here.
 |---|---|
 | [7ABA ARENA](7ABA_ARENA/) | Tron-style light-bike game in C + raylib, with an online mode (Python server). |
 | [Zero Trust Platform](#zero-trust-platform) | My contribution to a university team project on secure web access and audit trails. |
+| [THE APARTMENTS](the-apartments/) | A Roblox hangout and roleplay game for meeting people and chatting across languages. |
 
 ## Zero Trust Platform
 
