@@ -20,4 +20,6 @@ My contribution covered four parts of this university team project.
 
 [Watch my presentation (MP4)](zero-trust-platform/presentation-naoufal-el-koraychy.mp4?raw=1)
 
+[Browse my source code](zero-trust-platform/source/) · [Read my changes to shared files](zero-trust-platform/source/integration-excerpts.md)
+
 (c) Naoufal El Koraychy

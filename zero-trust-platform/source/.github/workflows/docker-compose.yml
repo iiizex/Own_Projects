@@ -1,0 +1,95 @@
+name: Test Docker Compose
+
+on:
+  push:
+    branches: [naoufal]
+    paths:
+      - .dockerignore
+      - .env.example
+      - .github/scripts/test-connexion.sh
+      - .github/workflows/docker-compose.yml
+      - Dockerfile
+      - compose.yaml
+      - assets/**
+      - audit/**
+      - auth/**
+      - config/**
+      - database/**
+      - docker/**
+      - includes/**
+      - security/**
+
+permissions:
+  contents: read
+
+jobs:
+  docker-compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Démarrer PHP, MySQL et Mailpit
+        run: |
+          cp .env.example .env
+          sed -i "s/^AUDIT_HMAC_KEY=.*/AUDIT_HMAC_KEY=$(openssl rand -hex 32)/" .env
+          docker compose up --build -d --wait --wait-timeout 120
+
+      - name: Vérifier Apache et les données SQL via PHP
+        run: |
+          curl --fail --silent --show-error --location http://127.0.0.1:8080/ > /dev/null
+          nfl_roles=$(docker compose exec -T web php -r "require 'includes/bootstrap.php'; echo implode(',', query('SELECT code FROM auth_roles ORDER BY id')->fetchAll(PDO::FETCH_COLUMN));")
+          test "$nfl_roles" = 'user,security_admin,auditor,system_admin'
+          nfl_tete_audit=$(docker compose exec -T web php -r "require 'includes/bootstrap.php'; echo query('SELECT COUNT(*) FROM auth_audit_head WHERE id = 1')->fetchColumn();")
+          test "$nfl_tete_audit" = '1'
+          nfl_statut=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/database/auth_install.sql)
+          test "$nfl_statut" = '403'
+
+      - name: Vérifier la réception d’un e-mail dans Mailpit
+        run: |
+          curl --fail --silent --show-error --retry 10 --retry-connrefused http://127.0.0.1:8025/readyz > /dev/null
+          docker compose exec -T web php -r "exit(mail('test@example.test', 'Test Compose', 'Message de verification', 'From: zerotrust@example.test') ? 0 : 1);"
+          curl --fail --silent --show-error http://127.0.0.1:8025/api/v1/messages | jq -e '.messages | any(.Subject == "Test Compose")'
+
+      - name: Vérifier la reprise d’un ancien journal SHA-256
+        run: |
+          docker compose exec -T web php <<'PHP'
+          <?php
+          require 'includes/bootstrap.php';
+          $nfl_precedente = str_repeat('0', 64);
+          foreach (['historique.un', 'historique.deux'] as $nfl_evenement) {
+              $nfl_contenu = json_encode([$nfl_evenement, null, 'cli', gmdate('c'), []], JSON_THROW_ON_ERROR);
+              $nfl_empreinte = hash('sha256', $nfl_precedente . $nfl_contenu);
+              query('INSERT INTO auth_audit_outbox (payload,prev_hash,hash) VALUES (?,?,?)', [$nfl_contenu, $nfl_precedente, $nfl_empreinte]);
+              $nfl_precedente = $nfl_empreinte;
+          }
+          query('UPDATE auth_audit_head SET hash=? WHERE id=1', [$nfl_precedente]);
+          if ((new NflJournalAudit())->nfl_verifier(db())['etat'] !== 'historique') exit(1);
+          try {
+              audited('test.sans_ancrage', null, fn() => null);
+              exit(1);
+          } catch (RuntimeException $nfl_erreur) {
+              echo "Écriture refusée avant ancrage.\n";
+          }
+          PHP
+          docker compose exec -T web php database/nfl_ancrer_audit.php
+          docker compose exec -T web php database/nfl_ancrer_audit.php
+          docker compose exec -T web php <<'PHP'
+          <?php
+          require 'includes/bootstrap.php';
+          $nfl_rapport = (new NflJournalAudit())->nfl_verifier(db());
+          $nfl_entree = query('SELECT payload,prev_hash,hash FROM auth_audit_outbox ORDER BY id DESC LIMIT 1')->fetch();
+          $nfl_empreinte = hash_hmac('sha256', $nfl_entree['prev_hash'] . $nfl_entree['payload'], hex2bin(getenv('AUDIT_HMAC_KEY')));
+          if ($nfl_rapport['etat'] !== 'valide' || $nfl_rapport['lignes'] !== 3 || $nfl_rapport['anciennes'] !== 2
+              || !hash_equals($nfl_empreinte, $nfl_entree['hash'])) exit(1);
+          PHP
+          docker compose exec -T -e "AUDIT_HMAC_KEY=$(openssl rand -hex 32)" web php -r "require 'includes/bootstrap.php'; exit((new NflJournalAudit())->nfl_verifier(db())['etat'] === 'rompue' ? 0 : 1);"
+
+      - name: Vérifier les sessions, les appareils et la page d’audit
+        run: bash .github/scripts/test-connexion.sh
+
+      - name: Afficher les journaux en cas d’échec
+        if: failure()
+        run: docker compose logs --no-color
